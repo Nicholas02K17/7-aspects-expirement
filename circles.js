@@ -1,0 +1,140 @@
+(() => {
+  const stage = document.getElementById('stage');
+  const field = document.getElementById('circleField');
+  const wash = document.getElementById('zoomWash');
+  const content = document.getElementById('zoomContent');
+  const zoomTitle = document.getElementById('zoomTitle');
+  const zoomEyebrow = document.getElementById('zoomEyebrow');
+  const zoomBody = document.getElementById('zoomBody');
+  const circles = Array.from(document.querySelectorAll('.aspect-circle'));
+  const rainbowSections = document.getElementById('rainbowSections');
+
+  // Placeholder copy — swap these in once real content is finalized.
+  const COPY = {
+    c1: { title: 'Aspect One',   body: 'Placeholder description for aspect one.' },
+    c2: { title: 'Aspect Two',   body: 'Placeholder description for aspect two.' },
+    c3: { title: 'Aspect Three', body: 'Placeholder description for aspect three.' },
+    c4: { title: 'Aspect Four',  body: 'Placeholder description for aspect four.' },
+    c5: { title: 'Aspect Five',  body: 'Placeholder description for aspect five.' },
+    c6: { title: 'Aspect Six',   body: 'Placeholder description for aspect six.' },
+    c7: { title: 'Aspect Seven', body: 'Placeholder description for aspect seven.' },
+  };
+
+  // Give every circle its colour as a real CSS custom property (so the
+  // full-bleed wash can read the same value when a circle is active).
+  circles.forEach(c => {
+    c.style.setProperty('--circle-color', c.dataset.color);
+  });
+
+  let activeKey = null;
+  let isHoverLocked = false;
+  let lockTimeout = null;
+
+  function lockHover() {
+    isHoverLocked = true;
+    if (lockTimeout) clearTimeout(lockTimeout);
+    lockTimeout = setTimeout(() => {
+      isHoverLocked = false;
+    }, 5000);
+  }
+
+  function activate(circle) {
+    // Don't activate if hover is locked
+    if (isHoverLocked) return;
+
+    const key = circle.dataset.key;
+    if (activeKey === key) return;
+    activeKey = key;
+
+    lockHover();
+
+    const rect = circle.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const viewportCx = window.innerWidth / 2;
+    const viewportCy = window.innerHeight / 2;
+
+    // Scale enough that the circle comfortably overshoots the largest
+    // screen dimension, so it reads as a full-bleed colour field.
+    const targetDiameter = Math.max(window.innerWidth, window.innerHeight) * 1.6;
+    const scale = targetDiameter / rect.width;
+
+    circle.style.setProperty('--dx', `${viewportCx - cx}px`);
+    circle.style.setProperty('--dy', `${viewportCy - cy}px`);
+    circle.style.setProperty('--scale', scale.toFixed(3));
+
+    field.classList.add('has-active');
+    circle.classList.add('is-zoomed');
+    stage.classList.add('is-active');
+
+    wash.style.setProperty('--circle-color', circle.dataset.color);
+    wash.classList.add('is-visible');
+
+    const copy = COPY[key] || { title: circle.getAttribute('aria-label') || 'Aspect', body: '' };
+    zoomEyebrow.textContent = 'Aspect';
+    zoomTitle.textContent = copy.title;
+    zoomBody.textContent = copy.body;
+    content.classList.add('is-visible');
+
+    // After animation completes (0.7s for wash + a bit of buffer), scroll to the section
+    setTimeout(() => {
+      const targetSection = document.querySelector(`.rainbow-section[data-key="${key}"]`);
+      if (targetSection) {
+        targetSection.scrollIntoView({ behavior: 'smooth' });
+        
+        // Update the section content to match what was shown
+        const sectionTitle = document.getElementById(`sectionTitle-${key}`);
+        const sectionBody = document.getElementById(`sectionBody-${key}`);
+        if (sectionTitle) sectionTitle.textContent = copy.title;
+        if (sectionBody) sectionBody.textContent = copy.body;
+      }
+    }, 750);
+  }
+
+  function deactivate() {
+    activeKey = null;
+    field.classList.remove('has-active');
+    stage.classList.remove('is-active');
+    wash.classList.remove('is-visible');
+    content.classList.remove('is-visible');
+    circles.forEach(c => c.classList.remove('is-zoomed'));
+  }
+
+  // Use mouseenter instead of mouseover to get the circle on first entry
+  circles.forEach(circle => {
+    // Make hover very sensitive - activate on any entry to the circle
+    circle.addEventListener('mouseenter', () => activate(circle));
+    circle.addEventListener('focus', () => activate(circle));
+  });
+
+  field.addEventListener('mouseleave', deactivate);
+  stage.addEventListener('focusout', (e) => {
+    if (!stage.contains(e.relatedTarget)) deactivate();
+  });
+
+  // Touch support: tap to activate, tap elsewhere to close.
+  circles.forEach(circle => {
+    circle.addEventListener('click', (e) => {
+      if (activeKey === circle.dataset.key) {
+        deactivate();
+      } else {
+        activate(circle);
+      }
+    });
+  });
+
+  stage.addEventListener('click', (e) => {
+    if (e.target === stage || e.target === wash) deactivate();
+  });
+
+  // Recompute transform on resize while a circle is active.
+  window.addEventListener('resize', () => {
+    if (!activeKey) return;
+    const circle = circles.find(c => c.dataset.key === activeKey);
+    if (circle) {
+      const key = activeKey;
+      activeKey = null; // force recompute
+      activate(circle);
+    }
+  });
+})();

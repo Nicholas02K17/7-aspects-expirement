@@ -1,0 +1,251 @@
+:root {
+  --cream: #F6F3EC;
+  --cream-deep: #EFE9DC;
+  --ink: #2A2520;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream-deep);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.aspects-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at 50% 42%, var(--cream) 0%, var(--cream-deep) 75%);
+  overflow: hidden;
+}
+
+/* ---------- Intro heading ---------- */
+.stage-intro {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 5;
+  color: var(--ink);
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease);
+}
+
+.stage-intro .eyebrow {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #2A2520aa;
+  margin: 0 0 0.5rem;
+}
+
+.stage-intro h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  margin: 0;
+}
+
+.aspects-stage.is-active .stage-intro {
+  opacity: 0;
+}
+
+/* ---------- Circle field ---------- */
+/* Aspect-locked to the logo's own proportions (282:274) so the hexagonal
+   Seed-of-Life geometry -- and the hotspots sitting on top of it -- line up
+   exactly with the artwork at any screen size. */
+.circle-field {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(64vmin, 520px);
+  aspect-ratio: 1128 / 1096;
+  transform: translate(-50%, -50%);
+}
+
+.logo-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+}
+
+.aspects-stage.is-active .logo-image {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+/* Invisible hotspots sitting exactly on top of each ring in the artwork.
+   They stay transparent at rest -- the artwork does all the talking -- and
+   only take on solid colour once zoomed. */
+.aspect-circle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+  transition:
+    transform 0.85s var(--ease),
+    background-color 0.5s var(--ease),
+    opacity 0.6s var(--ease);
+}
+
+.aspect-circle:hover,
+.aspect-circle:focus-visible {
+  background: color-mix(in srgb, var(--circle-color) 12%, transparent);
+}
+
+/* Sibling hotspots fade out (rather than shrink) once one is active, since
+   the artwork itself is disappearing under them. */
+.circle-field.has-active .aspect-circle:not(.is-zoomed) {
+  opacity: 0;
+}
+
+/* The hovered/activated circle: transform is computed and applied inline
+   via JS using --dx / --dy / --scale so it lands centred + full-bleed
+   regardless of its start position or size. */
+.aspect-circle.is-zoomed {
+  background: var(--circle-color);
+  transform: translate(-50%, -50%)
+    translate(var(--dx, 0px), var(--dy, 0px))
+    scale(var(--scale, 1));
+  z-index: 3;
+}
+
+/* ---------- Full-bleed colour wash ---------- */
+/* A second, independent wash in the same colour, so the transition to
+   full-bleed reads as seamless even while the hotspot circle is still
+   mid-scale. */
+.zoom-wash {
+  position: absolute;
+  inset: 0;
+  background: var(--circle-color, var(--cream));
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.7s var(--ease);
+  pointer-events: none;
+}
+
+.zoom-wash.is-visible {
+  opacity: 1;
+  z-index: 4;
+}
+
+/* ---------- Revealed content ---------- */
+.zoom-content {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--ease) 0.25s, transform 0.5s var(--ease) 0.25s;
+  pointer-events: none;
+}
+
+.zoom-content.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.zoom-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin: 0 0 0.75rem;
+}
+
+.zoom-content h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0 0 1rem;
+}
+
+.zoom-content p:not(.zoom-eyebrow) {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  max-width: 42ch;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* ---------- Rainbow sections ---------- */
+.rainbow-sections {
+  width: 100%;
+}
+
+.rainbow-section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.section-content {
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.section-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin: 0 0 0.75rem;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0 0 1rem;
+}
+
+.section-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  max-width: 42ch;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .aspect-circle,
+  .zoom-wash,
+  .zoom-content,
+  .stage-intro,
+  .logo-image {
+    transition: none !important;
+  }
+}

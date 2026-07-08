@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 7 Aspects — Love is Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="circles.css">
+</head>
+<body>
+
+<section class="aspects-stage" id="stage">
+
+  <header class="stage-intro">
+    <p class="eyebrow">Seven Aspects</p>
+    <h1>Hover a circle in the logo to explore</h1>
+  </header>
+
+  <!-- Full-screen colour wash that appears behind the zoomed circle -->
+  <div class="zoom-wash" id="zoomWash" aria-hidden="true"></div>
+
+  <div class="circle-field" id="circleField">
+    <!-- The actual logo artwork, sized/positioned to exactly fill this
+         aspect-locked container. The invisible buttons below sit precisely
+         on top of each of its 7 rings as clickable/hoverable hotspots. -->
+    <img class="logo-image" src="png_circle_Nero_AI_Image_Upscaler_Photo_Face.webp" alt="The 7 Aspects logo — seven overlapping circles, one for each aspect, joined by hearts">
+
+    <!-- Positions replicate the Seed-of-Life logo exactly: 6 equal circles
+         hexagonally arranged around a 7th center circle, each outer circle's
+         edge passing through the center point. Values measured from
+         Logo_no_text.jpg (282x274 reference). -->
+
+    <!-- centre -->
+    <button class="aspect-circle" data-key="c2" data-color="#7030A0" aria-label="Aspect Two" style="--x:49.82%; --y:49.36%; --w:46.36%; --h:47.72%;"></button>
+
+    <!-- top -->
+    <button class="aspect-circle" data-key="c3" data-color="#2A65A0" aria-label="Aspect Three" style="--x:49.82%; --y:26.09%; --w:46.36%; --h:47.72%;"></button>
+
+    <!-- upper right -->
+    <button class="aspect-circle" data-key="c4" data-color="#0070C0" aria-label="Aspect Four" style="--x:69.39%; --y:37.73%; --w:46.36%; --h:47.72%;"></button>
+
+    <!-- lower right -->
+    <button class="aspect-circle" data-key="c7" data-color="#397D21" aria-label="Aspect Seven" style="--x:69.39%; --y:61.00%; --w:46.36%; --h:47.72%;"></button>
+
+    <!-- bottom -->
+    <button class="aspect-circle" data-key="c6" data-color="#FFDA66" aria-label="Aspect Six" style="--x:49.82%; --y:72.63%; --w:46.36%; --h:47.72%;"></button>
+
+    <!-- lower left -->
+    <button class="aspect-circle" data-key="c5" data-color="#ED7E33" aria-label="Aspect Five" style="--x:30.25%; --y:61.00%; --w:46.36%; --h:47.72%;"></button>
+
+    <!-- upper left -->
+    <button class="aspect-circle" data-key="c1" data-color="#FF0000" aria-label="Aspect One" style="--x:30.25%; --y:37.73%; --w:46.36%; --h:47.72%;"></button>
+  </div>
+
+  <!-- Content revealed once a circle has zoomed to fill the screen -->
+  <div class="zoom-content" id="zoomContent" aria-hidden="true">
+    <p class="zoom-eyebrow" id="zoomEyebrow">Aspect</p>
+    <h2 id="zoomTitle">Aspect Title</h2>
+    <p id="zoomBody">Placeholder description for this aspect goes here. Swap in the real copy once it's finalized.</p>
+  </div>
+
+</section>
+
+<!-- Rainbow sections container -->
+<div class="rainbow-sections" id="rainbowSections">
+  <!-- Red Section -->
+  <section class="rainbow-section" data-color="#FF0000" data-key="c1" style="background-color: #FF0000;">
+    <div class="section-content">
+      <p class="section-eyebrow">Aspect</p>
+      <h2 id="sectionTitle-c1" class="section-title">Aspect One</h2>
+      <p id="sectionBody-c1" class="section-body">Placeholder description for aspect one.</p>
+    </div>
+  </section>
+
+  <!-- Purple Section -->
+  <section class="rainbow-section" data-color="#7030A0" data-key="c2" style="background-color: #7030A0;">
+    <div class="section-content">
+      <p class="section-eyebrow">Aspect</p>
+      <h2 id="sectionTitle-c2" class="section-title">Aspect Two</h2>
+      <p id="sectionBody-c2" class="section-body">Placeholder description for aspect two.</p>
+    </div>
+  </section>
+
+  <!-- Dark Blue Section -->
+  <section class="rainbow-section" data-color="#2A65A0" data-key="c3" style="background-color: #2A65A0;">
+    <div class="section-content">
+      <p class="section-eyebrow">Aspect</p>
+      <h2 id="sectionTitle-c3" class="section-title">Aspect Three</h2>
+      <p id="sectionBody-c3" class="section-body">Placeholder description for aspect three.</p>
+    </div>
+  </section>
+
+  <!-- Blue Section -->
+  <section class="rainbow-section" data-color="#0070C0" data-key="c4" style="background-color: #0070C0;">
+    <div class="section-content">
+      <p class="section-eyebrow">Aspect</p>
+      <h2 id="sectionTitle-c4" class="section-title">Aspect Four</h2>
+      <p id="sectionBody-c4" class="section-body">Placeholder description for aspect four.</p>
+    </div>
+  </section>
+
+  <!-- Orange Section -->
+  <section class="rainbow-section" data-color="#ED7E33" data-key="c5" style="background-color: #ED7E33;">
+    <div class="section-content">
+      <p class="section-eyebrow">Aspect</p>
+      <h2 id="sectionTitle-c5" class="section-title">Aspect Five</h2>
+      <p id="sectionBody-c5" class="section-body">Placeholder description for aspect five.</p>
+    </div>
+  </section>
+
+  <!-- Yellow Section -->
+  <section class="rainbow-section" data-color="#FFDA66" data-key="c6" style="background-color: #FFDA66;">
+    <div class="section-content">
+      <p class="section-eyebrow">Aspect</p>
+      <h2 id="sectionTitle-c6" class="section-title">Aspect Six</h2>
+      <p id="sectionBody-c6" class="section-body">Placeholder description for aspect six.</p>
+    </div>
+  </section>
+
+  <!-- Green Section -->
+  <section class="rainbow-section" data-color="#397D21" data-key="c7" style="background-color: #397D21;">
+    <div class="section-content">
+      <p class="section-eyebrow">Aspect</p>
+      <h2 id="sectionTitle-c7" class="section-title">Aspect Seven</h2>
+      <p id="sectionBody-c7" class="section-body">Placeholder description for aspect seven.</p>
+    </div>
+  </section>
+</div>
+
+<script src="circles.js"></script>
+</body>
+</html>
