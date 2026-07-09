@@ -7,17 +7,19 @@
   const zoomEyebrow = document.getElementById('zoomEyebrow');
   const zoomBody = document.getElementById('zoomBody');
   const circles = Array.from(document.querySelectorAll('.aspect-circle'));
+  const labels = Array.from(document.querySelectorAll('.aspect-label'));
   const rainbowSections = document.getElementById('rainbowSections');
 
   // Placeholder copy — swap these in once real content is finalized.
+  // Titles match the reference diagram (1. Divine Human Potential ... 7. Source - Resources).
   const COPY = {
-    c1: { title: 'Aspect One',   body: 'Placeholder description for aspect one.' },
-    c2: { title: 'Aspect Two',   body: 'Placeholder description for aspect two.' },
-    c3: { title: 'Aspect Three', body: 'Placeholder description for aspect three.' },
-    c4: { title: 'Aspect Four',  body: 'Placeholder description for aspect four.' },
-    c5: { title: 'Aspect Five',  body: 'Placeholder description for aspect five.' },
-    c6: { title: 'Aspect Six',   body: 'Placeholder description for aspect six.' },
-    c7: { title: 'Aspect Seven', body: 'Placeholder description for aspect seven.' },
+    c1: { title: 'Source - Resources',      body: 'Placeholder description for Source - Resources.' },
+    c2: { title: 'Divine Human Potential',  body: 'Placeholder description for Divine Human Potential.' },
+    c3: { title: 'Dedication - Devotion',   body: 'Placeholder description for Dedication - Devotion.' },
+    c4: { title: 'Engagement - Communion',  body: 'Placeholder description for Engagement - Communion.' },
+    c5: { title: 'Services - Offerings',    body: 'Placeholder description for Services - Offerings.' },
+    c6: { title: 'Community - Inclusion',   body: 'Placeholder description for Community - Inclusion.' },
+    c7: { title: 'Nature - Nurture',        body: 'Placeholder description for Nature - Nurture.' },
   };
 
   // Give every circle its colour as a real CSS custom property (so the
@@ -81,7 +83,7 @@
       const targetSection = document.querySelector(`.rainbow-section[data-key="${key}"]`);
       if (targetSection) {
         targetSection.scrollIntoView({ behavior: 'smooth' });
-        
+
         // Update the section content to match what was shown
         const sectionTitle = document.getElementById(`sectionTitle-${key}`);
         const sectionBody = document.getElementById(`sectionBody-${key}`);
@@ -123,6 +125,17 @@
     });
   });
 
+  // Labels: same activation, just a second entry point that lives outside
+  // the logo artwork. Clicking one triggers the exact same zoom + scroll
+  // flow as hovering its matching circle.
+  labels.forEach(label => {
+    label.addEventListener('click', () => {
+      const key = label.dataset.key;
+      const circle = circles.find(c => c.dataset.key === key);
+      if (circle) activate(circle);
+    });
+  });
+
   stage.addEventListener('click', (e) => {
     if (e.target === stage || e.target === wash) deactivate();
   });
@@ -132,7 +145,6 @@
     if (!activeKey) return;
     const circle = circles.find(c => c.dataset.key === activeKey);
     if (circle) {
-      const key = activeKey;
       activeKey = null; // force recompute
       activate(circle);
     }

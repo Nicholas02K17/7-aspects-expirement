@@ -147,6 +147,68 @@ html, body {
   z-index: 4;
 }
 
+/* ---------- Aspect labels ---------- */
+/* Clickable text labels placed around the stage, mirroring the reference
+   diagram. Purely a second way in: clicking one calls the exact same
+   activate() function as hovering its matching circle. They fade out
+   alongside the intro heading once something is active. */
+.aspect-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+
+.aspects-stage.is-active .aspect-labels {
+  opacity: 0;
+}
+
+.aspect-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
+  padding: 0.25rem 0.5rem;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.aspect-label:hover,
+.aspect-label:focus-visible {
+  transform: scale(1.06);
+}
+
+.label-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--label-color);
+  color: var(--label-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  background: var(--cream);
+}
+
+.label-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .label-text { display: none; }
+}
+
 /* ---------- Revealed content ---------- */
 .zoom-content {
   position: absolute;
@@ -245,7 +307,9 @@ html, body {
   .zoom-wash,
   .zoom-content,
   .stage-intro,
-  .logo-image {
+  .logo-image,
+  .aspect-label,
+  .aspect-labels {
     transition: none !important;
   }
 }

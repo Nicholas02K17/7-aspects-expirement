@@ -54,6 +54,33 @@
     <button class="aspect-circle" data-key="c1" data-color="#FF0000" aria-label="Aspect One" style="--x:30.25%; --y:37.73%; --w:46.36%; --h:47.72%;"></button>
   </div>
 
+  <!-- Clickable labels — sit around the logo, mirror the reference diagram.
+       Clicking one triggers the exact same activate() flow as hovering
+       the matching circle above. -->
+  <div class="aspect-labels" id="aspectLabels">
+    <button class="aspect-label" data-key="c2" style="--label-color:#7030A0; top:8%; left:28%;">
+      <span class="label-num">1</span><span class="label-text">Divine Human Potential</span>
+    </button>
+    <button class="aspect-label" data-key="c3" style="--label-color:#2A65A0; top:8%; left:64%;">
+      <span class="label-num">2</span><span class="label-text">Dedication - Devotion</span>
+    </button>
+    <button class="aspect-label" data-key="c4" style="--label-color:#0070C0; top:34%; right:2%;">
+      <span class="label-num">3</span><span class="label-text">Engagement - Communion</span>
+    </button>
+    <button class="aspect-label" data-key="c7" style="--label-color:#397D21; top:60%; right:2%;">
+      <span class="label-num">4</span><span class="label-text">Nature - Nurture</span>
+    </button>
+    <button class="aspect-label" data-key="c6" style="--label-color:#FFDA66; bottom:6%; left:50%; transform:translateX(-50%);">
+      <span class="label-num">5</span><span class="label-text">Community - Inclusion</span>
+    </button>
+    <button class="aspect-label" data-key="c5" style="--label-color:#ED7E33; top:60%; left:2%;">
+      <span class="label-num">6</span><span class="label-text">Services - Offerings</span>
+    </button>
+    <button class="aspect-label" data-key="c1" style="--label-color:#FF0000; top:34%; left:2%;">
+      <span class="label-num">7</span><span class="label-text">Source - Resources</span>
+    </button>
+  </div>
+
   <!-- Content revealed once a circle has zoomed to fill the screen -->
   <div class="zoom-content" id="zoomContent" aria-hidden="true">
     <p class="zoom-eyebrow" id="zoomEyebrow">Aspect</p>
