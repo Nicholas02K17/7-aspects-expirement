@@ -54,29 +54,32 @@
     <button class="aspect-circle" data-key="c1" data-color="#FF0000" aria-label="Aspect One" style="--x:30.25%; --y:37.73%; --w:46.36%; --h:47.72%;"></button>
   </div>
 
+  <!-- Connector lines from each label to its circle, drawn/positioned by JS -->
+  <svg class="label-lines" id="labelLines" aria-hidden="true"></svg>
+
   <!-- Clickable labels — sit around the logo, mirror the reference diagram.
        Clicking one triggers the exact same activate() flow as hovering
        the matching circle above. -->
   <div class="aspect-labels" id="aspectLabels">
-    <button class="aspect-label" data-key="c2" style="--label-color:#7030A0; top:8%; left:28%;">
+    <button class="aspect-label" data-key="c2" data-anchor="bottom" style="--label-color:#7030A0; top:6%; left:26%;">
       <span class="label-num">1</span><span class="label-text">Divine Human Potential</span>
     </button>
-    <button class="aspect-label" data-key="c3" style="--label-color:#2A65A0; top:8%; left:64%;">
+    <button class="aspect-label" data-key="c3" data-anchor="bottom" style="--label-color:#2A65A0; top:6%; left:66%;">
       <span class="label-num">2</span><span class="label-text">Dedication - Devotion</span>
     </button>
-    <button class="aspect-label" data-key="c4" style="--label-color:#0070C0; top:34%; right:2%;">
+    <button class="aspect-label" data-key="c4" data-anchor="left" style="--label-color:#0070C0; top:33%; right:1%;">
       <span class="label-num">3</span><span class="label-text">Engagement - Communion</span>
     </button>
-    <button class="aspect-label" data-key="c7" style="--label-color:#397D21; top:60%; right:2%;">
+    <button class="aspect-label" data-key="c7" data-anchor="left" style="--label-color:#397D21; top:61%; right:1%;">
       <span class="label-num">4</span><span class="label-text">Nature - Nurture</span>
     </button>
-    <button class="aspect-label" data-key="c6" style="--label-color:#FFDA66; bottom:6%; left:50%; transform:translateX(-50%);">
+    <button class="aspect-label" data-key="c6" data-anchor="top" style="--label-color:#FFDA66; bottom:4%; left:50%; transform:translateX(-50%);">
       <span class="label-num">5</span><span class="label-text">Community - Inclusion</span>
     </button>
-    <button class="aspect-label" data-key="c5" style="--label-color:#ED7E33; top:60%; left:2%;">
+    <button class="aspect-label" data-key="c5" data-anchor="right" style="--label-color:#ED7E33; top:61%; left:1%;">
       <span class="label-num">6</span><span class="label-text">Services - Offerings</span>
     </button>
-    <button class="aspect-label" data-key="c1" style="--label-color:#FF0000; top:34%; left:2%;">
+    <button class="aspect-label" data-key="c1" data-anchor="right" style="--label-color:#FF0000; top:33%; left:1%;">
       <span class="label-num">7</span><span class="label-text">Source - Resources</span>
     </button>
   </div>

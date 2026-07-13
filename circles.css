@@ -147,10 +147,38 @@ html, body {
   z-index: 4;
 }
 
+/* ---------- Connector lines ---------- */
+/* Drawn/positioned by JS to run from each label's anchor edge to its
+   matching circle, so labels read as pinned annotations rather than a
+   floating button row. */
+.label-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease);
+}
+
+.aspects-stage.is-active .label-lines {
+  opacity: 0;
+}
+
+.label-lines line {
+  stroke-linecap: round;
+  transition: stroke-width 0.25s var(--ease), stroke-opacity 0.25s var(--ease);
+}
+
+.label-lines circle {
+  transition: r 0.25s var(--ease);
+}
+
 /* ---------- Aspect labels ---------- */
-/* Clickable text labels placed around the stage, mirroring the reference
-   diagram. Purely a second way in: clicking one calls the exact same
-   activate() function as hovering its matching circle. They fade out
+/* Clickable card-style labels placed around the stage, mirroring the
+   reference diagram. Purely a second way in: clicking one calls the exact
+   same activate() function as hovering its matching circle. They fade out
    alongside the intro heading once something is active. */
 .aspect-labels {
   position: absolute;
@@ -168,45 +196,74 @@ html, body {
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  background: transparent;
-  border: none;
+  gap: 0.65rem;
+  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--label-color) 32%, transparent);
+  border-radius: 999px;
   cursor: pointer;
   pointer-events: auto;
   font-family: 'Plus Jakarta Sans', sans-serif;
   color: var(--ink);
-  padding: 0.25rem 0.5rem;
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  padding: 0.4rem 1rem 0.4rem 0.4rem;
+  box-shadow:
+    0 1px 2px rgba(42, 37, 20, 0.05),
+    0 6px 16px -6px rgba(42, 37, 20, 0.12);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    background 0.35s var(--ease);
 }
 
 .aspect-label:hover,
 .aspect-label:focus-visible {
-  transform: scale(1.06);
+  transform: translateY(-2px);
+  border-color: var(--label-color);
+  background: var(--cream);
+  box-shadow:
+    0 2px 4px rgba(42, 37, 20, 0.06),
+    0 12px 24px -8px rgba(42, 37, 20, 0.18);
+}
+
+.aspect-label:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .label-num {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.9rem;
+  height: 1.9rem;
   border-radius: 50%;
-  border: 1.5px solid var(--label-color);
-  color: var(--label-color);
-  font-size: 0.75rem;
+  background: var(--label-color);
+  color: #fff;
+  font-family: 'Fraunces', serif;
   font-weight: 600;
+  font-size: 0.85rem;
   flex-shrink: 0;
-  background: var(--cream);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, #fff 30%, transparent);
 }
 
 .label-text {
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .label-text { display: none; }
+  .aspect-label {
+    padding: 0.3rem;
+    gap: 0;
+  }
+  .label-num {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
 }
 
 /* ---------- Revealed content ---------- */
@@ -309,7 +366,10 @@ html, body {
   .stage-intro,
   .logo-image,
   .aspect-label,
-  .aspect-labels {
+  .aspect-labels,
+  .label-lines,
+  .label-lines line,
+  .label-lines circle {
     transition: none !important;
   }
 }
